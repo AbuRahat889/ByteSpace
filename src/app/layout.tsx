@@ -15,9 +15,9 @@ const roboto = Roboto({
 });
 
 export const metadata: Metadata = {
-  title: "Victoria College",
+  title: "ByteSpace - Learn, Create, and Connect",
   description:
-    "victoria college website for students and teachers to manage their courses",
+    "ByteSpace is a platform for students and teachers to manage their courses and connect with each other.",
 };
 
 // Bellota

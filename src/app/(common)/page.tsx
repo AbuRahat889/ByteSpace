@@ -1,4 +1,6 @@
+import CourseDiscovery from "@/components/home/CourseDiscovery";
 import { Hero } from "@/components/home/Hero";
+import PartnerLogos from "@/components/home/PartnerLogos";
 
 export default function Home() {
   return (
@@ -9,6 +11,8 @@ export default function Home() {
         className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.14)_1px,transparent_1px)] bg-size-[95px_95px]"
       />
       <Hero />
+      <PartnerLogos />
+      <CourseDiscovery />
     </main>
   );
 }

@@ -7,6 +7,7 @@ import frame3 from "@/assets/hero/Cone.png";
 import frame4 from "@/assets/hero/Mask1.png";
 import frame5 from "@/assets/hero/Cone2.png";
 import Image from "next/image";
+import { avatars } from "./data";
 
 const card = "rounded-xl bg-white p-3 text-gray-900 shadow-lg sm:p-4";
 
@@ -27,12 +28,12 @@ export function Hero() {
         </div>
 
         {/* Visual stage */}
-        <div className="relative mx-auto mt-4 h-[380px] w-full max-w-4xl sm:mt-6 sm:h-[440px]">
+        <div className="relative mx-auto mt-4 h-95 w-full max-w-4xl sm:mt-6 sm:h-110">
           {/* lime half-circle */}
 
           <div
             aria-hidden
-            className="absolute bottom-0 left-1/2 h-[280px] w-[145vw] max-w-[800px] -translate-x-1/2 rounded-t-full bg-[#ccff00] sm:h-[400px]"
+            className="absolute bottom-0 left-1/2 h-70 w-[145vw] max-w-200 -translate-x-1/2 rounded-t-full bg-[#ccff00] sm:h-100"
           />
 
           {/* person */}
@@ -43,7 +44,7 @@ export function Hero() {
               width={1000}
               height={1000}
               priority
-              className="h-[340px] w-auto max-w-none sm:h-[410px] md:h-[441px]"
+              className="h-85 w-auto max-w-none sm:h-102.5 md:h-110.25 "
             />
           </div>
 
@@ -60,42 +61,48 @@ export function Hero() {
             alt=""
             width={100}
             height={100}
-            className="absolute -left-14 top-24 w-56 "
+            className="absolute -left-14 top-24 w-56"
+            loading="lazy"
           />
           <Image
             src={frame2}
             alt=""
             width={100}
             height={100}
-            className="absolute left-[8%] top-[320px] w-[175px]"
+            loading="lazy"
+            className="absolute left-[8%] top-80 w-43.75"
           />
           <Image
             src={frame3}
             alt=""
             width={100}
             height={100}
-            className="absolute -right-24 top-16 w-[170px] "
+            loading="lazy"
+            className="absolute -right-24 top-16 w-42.5 "
           />
           <Image
             src={frame4}
             alt=""
             width={100}
             height={100}
-            className="absolute right-[10%] top-[350px] w-[170px] "
+            loading="lazy"
+            className="absolute right-[10%] top-87.5 w-42.5 "
           />
           <Image
             src={frame2}
             alt=""
             width={100}
             height={100}
-            className="absolute -right-16 bottom-16 w-[170px] "
+            loading="lazy"
+            className="absolute -right-16 bottom-16 w-42.5 "
           />
           <Image
             src={frame5}
             alt=""
             width={100}
             height={100}
-            className="absolute bottom-9 left-16 w-[170px] "
+            loading="lazy"
+            className="absolute bottom-9 left-16 w-42.5  "
           />
         </div>
       </section>
@@ -185,13 +192,6 @@ export function ProgressCard({
   );
 }
 
-const avatars = [
-  "https://randomuser.me/api/portraits/men/32.jpg",
-  "https://randomuser.me/api/portraits/women/44.jpg",
-  "https://randomuser.me/api/portraits/men/46.jpg",
-  "https://randomuser.me/api/portraits/women/65.jpg",
-];
-
 export function StudentsCard({ className = "" }: { className?: string }) {
   return (
     <div className={`${card} w-40 ${className} sm:w-auto`}>
@@ -207,9 +207,10 @@ export function StudentsCard({ className = "" }: { className?: string }) {
           <Image
             key={img}
             src={img}
-            alt=""
+            alt="Student avatar"
             width={32}
             height={32}
+            loading="lazy"
             className="-ml-2 h-8 w-8 rounded-full border-2 border-white object-cover first:ml-0"
           />
         ))}
@@ -218,19 +219,5 @@ export function StudentsCard({ className = "" }: { className?: string }) {
         </span>
       </div>
     </div>
-  );
-}
-
-export function Logo() {
-  return (
-    <a href="/" className="flex items-center gap-2 text-white">
-      <svg width="30" height="32" viewBox="0 0 30 32" fill="none" aria-hidden>
-        <path
-          d="M2 3c0-1.1.9-2 2-2h3c1.1 0 2 .9 2 2v6.5C11 8.6 12.8 8 14.5 8 20.3 8 25 12.5 25 18s-4.700 10-10.500 10c-2.100 0-4-.6-5.500-1.700V29c0 1.100-.9 2-2 2H4c-1.100 0-2-.9-2-2V3Zm12.500 12.500c-1.400 0-2.500 1.100-2.500 2.500s1.100 2.500 2.500 2.500S17 19.400 17 18s-1.100-2.500-2.500-2.500Z"
-          fill="#ccff00"
-        />
-      </svg>
-      <span className="text-xl font-bold tracking-tight">ByteSpace</span>
-    </a>
   );
 }

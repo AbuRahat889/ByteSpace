@@ -4,6 +4,7 @@ import { Menu, ShoppingBag, X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import logo from "@/assets/logo.png";
+import Link from "next/link";
 
 const links = [
   { label: "Home", href: "/" },
@@ -25,41 +26,43 @@ export function Navbar() {
 
   return (
     <div className="bg-[#0033e6]">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.14)_1px,transparent_1px)] bg-size-[95px_95px]"
+      />
       <header className="relative z-40 mx-auto flex max-w-6xl items-center justify-between px-4 py-5 text-white sm:px-6 sm:py-8">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.14)_1px,transparent_1px)] bg-size-[95px_95px]"
-        />
         <Image
           src={logo}
           alt="Logo"
           width={100}
           height={100}
           className="w-24 sm:w-32"
+          loading="eager"
         />
 
         <nav aria-label="Main" className="hidden gap-8 text-sm md:flex">
           {links.map((l, i) => (
-            <a
+            <Link
               key={l.label}
               href={l.href}
+              prefetch={false}
               className={
                 i === 0 ? "font-medium" : "text-white/80 hover:text-white"
               }
             >
               {l.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
         <div className="flex items-center gap-3 text-sm text-white/80 sm:gap-5">
           <div className="hidden items-center gap-5 sm:flex">
-            <a href="/signin" className="hover:text-white">
+            <Link prefetch={false} href="/signin" className="hover:text-white">
               Sign In
-            </a>
-            <a href="/join" className="hover:text-white">
+            </Link>
+            <Link prefetch={false} href="/join" className="hover:text-white">
               Join Us
-            </a>
+            </Link>
           </div>
           <button aria-label="Cart" className="text-white">
             <svg
@@ -116,42 +119,46 @@ export function Navbar() {
         </button>
         <nav aria-label="Mobile main" className="flex flex-col gap-2">
           {links.map((link, index) => (
-            <a
+            <Link
               key={link.label}
               href={link.href}
+              prefetch={false}
               onClick={() => setIsDrawerOpen(false)}
               className={`border-b border-white/15 px-2 py-4 text-base ${
                 index === 0 ? "font-semibold text-[#ccff00]" : "text-white/90"
               }`}
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
         <div className="mt-8 flex flex-col gap-3 border-white/15 pt-6 text-sm">
-          <a
+          <Link
+            prefetch={false}
             href="/cart"
             onClick={() => setIsDrawerOpen(false)}
             className="flex items-center gap-3 rounded-lg px-2 py-3 text-white/90 hover:bg-white/10 hover:text-white"
           >
             <ShoppingBag className="size-5" />
             Cart
-          </a>
-          <a
+          </Link>
+          <Link
             href="/signin"
+            prefetch={false}
             onClick={() => setIsDrawerOpen(false)}
             className="rounded-lg px-2 py-3 text-white/80 hover:bg-white/10 hover:text-white"
           >
             Sign In
-          </a>
-          <a
+          </Link>
+          <Link
             href="/join"
+            prefetch={false}
             onClick={() => setIsDrawerOpen(false)}
             className="rounded-lg bg-[#ccff00] px-4 py-3 font-medium text-black"
           >
             Join Us
-          </a>
+          </Link>
         </div>
       </aside>
     </div>
