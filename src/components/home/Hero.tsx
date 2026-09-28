@@ -8,53 +8,53 @@ import frame4 from "@/assets/hero/Mask1.png";
 import frame5 from "@/assets/hero/Cone2.png";
 import Image from "next/image";
 
-const card = "rounded-xl bg-white p-4 shadow-lg text-gray-900";
+const card = "rounded-xl bg-white p-3 text-gray-900 shadow-lg sm:p-4";
 
 export function Hero() {
   return (
     <div>
-      <section className="relative z-10 mx-auto max-w-6xl px-6 pb-0 pt-10 text-center text-white">
-        <h1 className="mx-auto max-w-3xl text-4xl font-semibold leading-[1.15] tracking-tight sm:text-5xl md:text-6xl">
+      <section className="relative z-10 mx-auto max-w-6xl px-4 pb-0 pt-8 text-center text-white sm:px-6 sm:pt-10">
+        <h1 className="mx-auto max-w-3xl text-3xl font-semibold leading-[1.12] tracking-tight sm:text-5xl md:text-6xl">
           Get Access to Hundreds Courses Available
         </h1>
-        <p className="mx-auto mt-8 max-w-2xl text-sm text-white/90 sm:text-base">
+        <p className="mx-auto mt-5 max-w-2xl text-xs leading-5 text-white/90 sm:mt-8 sm:text-base sm:leading-normal">
           Unlock your creativity, gain valuable knowledge, and grow your
           business with our wide range of courses.
         </p>
 
-        <div className="mt-10">
+        <div className="mt-7 sm:mt-10">
           <SearchBar />
         </div>
 
         {/* Visual stage */}
-        <div className="relative mx-auto mt-6 h-[420px] w-full max-w-4xl sm:h-[440px]">
+        <div className="relative mx-auto mt-4 h-[380px] w-full max-w-4xl sm:mt-6 sm:h-[440px]">
           {/* lime half-circle */}
 
           <div
             aria-hidden
-            className="absolute bottom-0 left-1/2 h-[400px] w-[800px] -translate-x-1/2 rounded-t-full bg-[#ccff00]"
+            className="absolute bottom-0 left-1/2 h-[280px] w-[145vw] max-w-[800px] -translate-x-1/2 rounded-t-full bg-[#ccff00] sm:h-[400px]"
           />
 
           {/* person */}
-          <div className="z-9 relative flex justify-center">
+          <div className="absolute inset-x-0 bottom-0 z-10 flex justify-center">
             <Image
               src={heroImage}
               alt="Smiling student with headphones holding a laptop"
               width={1000}
               height={1000}
               priority
-              className="h-[441px] w-[578px] z-9999"
+              className="h-[340px] w-auto max-w-none sm:h-[410px] md:h-[441px]"
             />
           </div>
 
           {/* floating cards */}
-          <CategoryCard className="absolute left-2 top-28 z-20 text-left sm:left-32" />
-          <ProgressCard className="absolute right-10 top-36 z-20 text-left sm:right-40" />
-          <StudentsCard className="absolute bottom-14 left-10 z-10 text-left sm:left-28" />
+          <CategoryCard className="absolute left-0 top-20 z-20 origin-left scale-[.78] text-left sm:left-16 sm:top-28 sm:scale-100 md:left-32" />
+          <ProgressCard className="absolute right-0 top-28 z-20 origin-right scale-[.78] text-left sm:right-16 sm:top-36 sm:scale-100 md:right-40" />
+          <StudentsCard className="absolute bottom-3 left-0 z-20 origin-bottom-left scale-[.78] text-left sm:bottom-14 sm:left-16 sm:scale-100 md:left-28" />
         </div>
 
         {/* decorative shapes (hidden on small screens) */}
-        <div aria-hidden className="hidden lg:block">
+        <div aria-hidden className="hidden xl:block">
           <Image
             src={frame1}
             alt=""
@@ -113,9 +113,9 @@ export function SearchBar() {
         e.preventDefault();
         window.location.href = `/courses?q=${encodeURIComponent(query)}`;
       }}
-      className="mx-auto flex w-full max-w-xl items-center gap-3"
+      className="mx-auto flex w-full max-w-xl flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:gap-3"
     >
-      <label className="flex h-11 flex-1 items-center gap-3 rounded-full bg-white px-5 text-gray-500">
+      <label className="flex h-11 min-w-0 flex-1 items-center gap-3 rounded-full bg-white px-4 text-left text-gray-500 sm:px-5">
         <svg
           width="16"
           height="16"
@@ -132,12 +132,12 @@ export function SearchBar() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Course, topic, creator"
-          className="w-full bg-transparent text-sm text-gray-900 outline-none placeholder:text-gray-500"
+          className="w-full min-w-0 bg-transparent text-sm text-gray-900 outline-none placeholder:text-gray-500 py-3"
         />
       </label>
       <button
         type="submit"
-        className="h-11 rounded-full bg-[#ccff00] px-6 text-sm font-medium text-black transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        className="h-11 rounded-full bg-[#ccff00] px-6 text-sm font-medium text-black transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:shrink-0"
       >
         Search
       </button>
@@ -148,8 +148,8 @@ export function SearchBar() {
 export function CategoryCard({ className = "" }: { className?: string }) {
   return (
     <div className={`${card} ${className}`}>
-      <p className="text-sm font-semibold">UI/UX Design</p>
-      <p className="mt-0.5 text-[10px] text-gray-500">
+      <p className="text-xs font-semibold sm:text-sm">UI/UX Design</p>
+      <p className="mt-0.5 whitespace-nowrap text-[9px] text-gray-500 sm:text-[10px]">
         200 Courses &nbsp;•&nbsp; 1000+ Students
       </p>
     </div>
@@ -164,9 +164,11 @@ export function ProgressCard({
   className?: string;
 }) {
   return (
-    <div className={`${card} w-44 sm:w-48 ${className}`}>
-      <p className="text-xs">Learning Progress</p>
-      <p className="mt-2 text-4xl font-semibold leading-none">{value}%</p>
+    <div className={`${card} w-36 sm:w-48 ${className}`}>
+      <p className="text-[10px] sm:text-xs">Learning Progress</p>
+      <p className="mt-2 text-3xl font-semibold leading-none sm:text-4xl">
+        {value}%
+      </p>
       <div
         role="progressbar"
         aria-valuenow={value}
@@ -192,8 +194,8 @@ const avatars = [
 
 export function StudentsCard({ className = "" }: { className?: string }) {
   return (
-    <div className={`${card} ${className}`}>
-      <p className="text-sm font-semibold">Happy Students</p>
+    <div className={`${card} w-40 ${className} sm:w-auto`}>
+      <p className="text-xs font-semibold sm:text-sm">Happy Students</p>
       <p className="text-[11px] text-gray-600">
         4.5 <span className="text-gray-400">(240)</span>{" "}
         <span className="text-[#ccff00] [-webkit-text-stroke:0.5px_#9bc400]">

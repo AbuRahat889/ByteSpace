@@ -1,4 +1,8 @@
+"use client";
+
+import { Menu, ShoppingBag, X } from "lucide-react";
 import Image from "next/image";
+import { useEffect, useState } from "react";
 import logo from "@/assets/logo.png";
 
 const links = [
@@ -8,9 +12,20 @@ const links = [
 ];
 
 export function Navbar() {
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+
+  useEffect(() => {
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsDrawerOpen(false);
+    };
+
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, []);
+
   return (
     <div className="bg-[#0033e6]">
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-8 text-white ">
+      <header className="relative z-40 mx-auto flex max-w-6xl items-center justify-between px-4 py-5 text-white sm:px-6 sm:py-8">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.14)_1px,transparent_1px)] bg-size-[95px_95px]"
@@ -20,7 +35,7 @@ export function Navbar() {
           alt="Logo"
           width={100}
           height={100}
-          className="w-32"
+          className="w-24 sm:w-32"
         />
 
         <nav aria-label="Main" className="hidden gap-8 text-sm md:flex">
@@ -37,13 +52,15 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-5 text-sm text-white/80">
-          <a href="/signin" className="hover:text-white">
-            Sign In
-          </a>
-          <a href="/join" className="hover:text-white">
-            Join Us
-          </a>
+        <div className="flex items-center gap-3 text-sm text-white/80 sm:gap-5">
+          <div className="hidden items-center gap-5 sm:flex">
+            <a href="/signin" className="hover:text-white">
+              Sign In
+            </a>
+            <a href="/join" className="hover:text-white">
+              Join Us
+            </a>
+          </div>
           <button aria-label="Cart" className="text-white">
             <svg
               width="18"
@@ -57,8 +74,86 @@ export function Navbar() {
               <path d="M6 8V5a3 3 0 0 1 6 0v3" strokeLinecap="round" />
             </svg>
           </button>
+          <button
+            type="button"
+            aria-label={
+              isDrawerOpen ? "Close navigation menu" : "Open navigation menu"
+            }
+            aria-expanded={isDrawerOpen}
+            onClick={() => setIsDrawerOpen((open) => !open)}
+            className="rounded-md p-2 text-white transition hover:bg-white/10 sm:hidden"
+          >
+            {isDrawerOpen ? (
+              <X className="size-5" />
+            ) : (
+              <Menu className="size-5" />
+            )}
+          </button>
         </div>
       </header>
+
+      <div
+        aria-hidden={!isDrawerOpen}
+        onClick={() => setIsDrawerOpen(false)}
+        className={`fixed inset-0 z-40 bg-black/40 transition-opacity duration-200 sm:hidden ${
+          isDrawerOpen ? "visible opacity-100" : "invisible opacity-0"
+        }`}
+      />
+      <aside
+        aria-label="Mobile navigation"
+        aria-hidden={!isDrawerOpen}
+        className={`fixed right-0 top-0 z-50 flex h-dvh w-[min(320px,86vw)] flex-col bg-[#0029b8] px-6 pb-8 pt-24 shadow-2xl transition-transform duration-300 ease-out sm:hidden max-h-screen overflow-y-auto ${
+          isDrawerOpen ? "translate-x-0" : "translate-x-full"
+        }`}
+      >
+        <button
+          type="button"
+          aria-label="Close navigation menu"
+          onClick={() => setIsDrawerOpen(false)}
+          className="absolute right-5 top-5 rounded-md p-2 text-white transition hover:bg-white/10"
+        >
+          <X className="size-6" />
+        </button>
+        <nav aria-label="Mobile main" className="flex flex-col gap-2">
+          {links.map((link, index) => (
+            <a
+              key={link.label}
+              href={link.href}
+              onClick={() => setIsDrawerOpen(false)}
+              className={`border-b border-white/15 px-2 py-4 text-base ${
+                index === 0 ? "font-semibold text-[#ccff00]" : "text-white/90"
+              }`}
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="mt-8 flex flex-col gap-3 border-white/15 pt-6 text-sm">
+          <a
+            href="/cart"
+            onClick={() => setIsDrawerOpen(false)}
+            className="flex items-center gap-3 rounded-lg px-2 py-3 text-white/90 hover:bg-white/10 hover:text-white"
+          >
+            <ShoppingBag className="size-5" />
+            Cart
+          </a>
+          <a
+            href="/signin"
+            onClick={() => setIsDrawerOpen(false)}
+            className="rounded-lg px-2 py-3 text-white/80 hover:bg-white/10 hover:text-white"
+          >
+            Sign In
+          </a>
+          <a
+            href="/join"
+            onClick={() => setIsDrawerOpen(false)}
+            className="rounded-lg bg-[#ccff00] px-4 py-3 font-medium text-black"
+          >
+            Join Us
+          </a>
+        </div>
+      </aside>
     </div>
   );
 }
