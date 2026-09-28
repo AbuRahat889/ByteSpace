@@ -1,3 +1,14 @@
-export default function Page() {
-  return <div className=" ">this is the landing page</div>;
+import { Hero } from "@/components/home/Hero";
+
+export default function Home() {
+  return (
+    <main className="relative min-h-screen overflow-hidden bg-[#0033e6] mb-36">
+      {/* grid background */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.14)_1px,transparent_1px)] bg-size-[95px_95px]"
+      />
+      <Hero />
+    </main>
+  );
 }

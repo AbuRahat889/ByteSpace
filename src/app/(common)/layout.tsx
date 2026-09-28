@@ -1,4 +1,4 @@
-import Navbar from "@/components/sheard/Navbar";
+import { Navbar } from "@/components/sheard/Navbar";
 
 export default function RootLayout({
   children,
