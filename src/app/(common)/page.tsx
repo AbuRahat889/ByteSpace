@@ -1,5 +1,6 @@
 import CourseDiscovery from "@/components/home/CourseDiscovery";
 import { Hero } from "@/components/home/Hero";
+import LearningPaths from "@/components/home/LearningPaths";
 import PartnerLogos from "@/components/home/PartnerLogos";
 
 export default function Home() {
@@ -13,6 +14,7 @@ export default function Home() {
       <Hero />
       <PartnerLogos />
       <CourseDiscovery />
+      <LearningPaths />
     </main>
   );
 }

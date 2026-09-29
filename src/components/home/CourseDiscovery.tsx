@@ -5,7 +5,6 @@ import { useMemo, useState } from "react";
 import CategoryFilter from "./CategoryFilter";
 import CourseCard from "./CourseCard";
 
-
 export default function CourseDiscovery() {
   const [active, setActive] = useState(FEATURED);
 
@@ -21,7 +20,7 @@ export default function CourseDiscovery() {
     <section
       id="courses"
       aria-labelledby="courses-heading"
-      className="bg-white px-4 py-14 sm:px-6 sm:py-20"
+      className="bg-white px-4 py-14 sm:px-6 sm:py-10"
     >
       <div className="mx-auto max-w-5xl">
         <header className="mx-auto max-w-2xl text-center">
