@@ -78,7 +78,7 @@ export default function Footer() {
                   //   onChange={(e) => setEmail(e.target.value)}
                   //   aria-describedby={noteId}
                   placeholder="Enter your email"
-                  className="h-11 flex-1 rounded-full border border-gray-300 bg-white px-5 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#0033e6]"
+                  className="h-11 flex-1 rounded-full border border-gray-300 bg-white px-5 py-3 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#0033e6] "
                 />
                 <button
                   type="submit"

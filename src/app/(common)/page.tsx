@@ -4,10 +4,11 @@ import GrowthSection from "@/components/home/GrowthSection";
 import { Hero } from "@/components/home/Hero";
 import LearningPaths from "@/components/home/LearningPaths";
 import PartnerLogos from "@/components/home/PartnerLogos";
+import Testimonials from "@/components/home/Testimonials";
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#0033e6] mb-36">
+    <main className="relative min-h-screen overflow-hidden bg-[#0033e6]">
       {/* grid background */}
       <div
         aria-hidden
@@ -19,6 +20,7 @@ export default function Home() {
       <LearningPaths />
       <GrowthSection />
       <CreatorCTA />
+      <Testimonials />
     </main>
   );
 }
