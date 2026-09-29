@@ -1,4 +1,5 @@
 import CourseDiscovery from "@/components/home/CourseDiscovery";
+import GrowthSection from "@/components/home/GrowthSection";
 import { Hero } from "@/components/home/Hero";
 import LearningPaths from "@/components/home/LearningPaths";
 import PartnerLogos from "@/components/home/PartnerLogos";
@@ -15,6 +16,7 @@ export default function Home() {
       <PartnerLogos />
       <CourseDiscovery />
       <LearningPaths />
+      <GrowthSection />
     </main>
   );
 }

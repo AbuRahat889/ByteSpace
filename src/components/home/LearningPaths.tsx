@@ -1,27 +1,25 @@
-import {
-  DesignIcon,
-  DevelopmentIcon,
-  ITSoftwareIcon,
-  BusinessIcon,
-  MarketingIcon,
-  PhotographyIcon,
-} from "@/constants/LearningIcon";
-import type { ComponentType, SVGProps } from "react";
+import icon4 from "@/assets/icon/Business.png";
+import icon1 from "@/assets/icon/Design.png";
+import icon2 from "@/assets/icon/Development.png";
+import icon3 from "@/assets/icon/IT & Software.png";
+import icon5 from "@/assets/icon/Marketing.png";
+import icon6 from "@/assets/icon/Photography.png";
+import Image, { StaticImageData } from "next/image";
 
 export type LearningPath = {
   id: string;
   label: string;
-  Icon: ComponentType<SVGProps<SVGSVGElement>>;
+  img: StaticImageData;
   href?: string;
 };
 
 export const learningPaths: LearningPath[] = [
-  { id: "design", label: "Design", Icon: DesignIcon },
-  { id: "development", label: "Development", Icon: DevelopmentIcon },
-  { id: "it-software", label: "IT & Software", Icon: ITSoftwareIcon },
-  { id: "business", label: "Business", Icon: BusinessIcon },
-  { id: "marketing", label: "Marketing", Icon: MarketingIcon },
-  { id: "photography", label: "Photography", Icon: PhotographyIcon },
+  { id: "design", label: "Design", img: icon1 },
+  { id: "development", label: "Development", img: icon2 },
+  { id: "it-software", label: "IT & Software", img: icon3 },
+  { id: "business", label: "Business", img: icon4 },
+  { id: "marketing", label: "Marketing", img: icon5 },
+  { id: "photography", label: "Photography", img: icon6 },
 ];
 
 export default function LearningPaths() {
@@ -64,17 +62,16 @@ type Props = {
 };
 
 export function LearningPathCard({ path, className = "" }: Props) {
-  const { label, Icon, href = "#" } = path;
+  const { label, img } = path;
 
   return (
-    <a
-      href={href}
+    <div
       className={`group flex flex-col items-center gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-6 text-center transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0033e6] ${className}`}
     >
-      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#ccff00] transition-transform group-hover:scale-105">
-        <Icon />
-      </span>
+      <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#ccff00] transition-transform group-hover:scale-105">
+        <Image src={img} alt={label} width={24} height={24} loading="lazy" />
+      </div>
       <span className="text-sm font-medium text-gray-900">{label}</span>
-    </a>
+    </div>
   );
 }
