@@ -1,4 +1,5 @@
 import CourseDiscovery from "@/components/home/CourseDiscovery";
+import CreatorCTA from "@/components/home/CreatorCta";
 import GrowthSection from "@/components/home/GrowthSection";
 import { Hero } from "@/components/home/Hero";
 import LearningPaths from "@/components/home/LearningPaths";
@@ -17,6 +18,7 @@ export default function Home() {
       <CourseDiscovery />
       <LearningPaths />
       <GrowthSection />
+      <CreatorCTA />
     </main>
   );
 }
