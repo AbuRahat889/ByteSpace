@@ -118,6 +118,7 @@ export const courses: CourseType[] = [
     image:
       "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80",
     categories: ["Drawing & Painting", "Digital Illustration"],
+    featured: true,
   },
   {
     ...base,
@@ -127,6 +128,7 @@ export const courses: CourseType[] = [
       "https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=800&q=80",
     categories: ["Animation", "Film & Video"],
     level: "Intermediate",
+    featured: true,
   },
   {
     ...base,

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import logo from "@/assets/logo.png";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const links = [
   { label: "Home", href: "/" },
@@ -14,6 +15,7 @@ const links = [
 
 export function Navbar() {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const closeOnEscape = (event: KeyboardEvent) => {
@@ -41,13 +43,15 @@ export function Navbar() {
         />
 
         <nav aria-label="Main" className="hidden gap-8 text-sm md:flex">
-          {links.map((l, i) => (
+          {links.map((l) => (
             <Link
               key={l.label}
               href={l.href}
               prefetch={false}
               className={
-                i === 0 ? "font-medium" : "text-white/80 hover:text-white"
+                pathname === l.href
+                  ? "font-medium text-white"
+                  : "text-white/80 hover:text-white"
               }
             >
               {l.label}
@@ -118,14 +122,16 @@ export function Navbar() {
           <X className="size-6" />
         </button>
         <nav aria-label="Mobile main" className="flex flex-col gap-2">
-          {links.map((link, index) => (
+          {links.map((link) => (
             <Link
               key={link.label}
               href={link.href}
               prefetch={false}
               onClick={() => setIsDrawerOpen(false)}
               className={`border-b border-white/15 px-2 py-4 text-base ${
-                index === 0 ? "font-semibold text-[#ccff00]" : "text-white/90"
+                pathname === link.href
+                  ? "font-semibold text-[#ccff00]"
+                  : "text-white/90"
               }`}
             >
               {link.label}

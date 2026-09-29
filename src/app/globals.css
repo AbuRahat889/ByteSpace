@@ -126,6 +126,24 @@
   .soft-shadow {
     box-shadow: 0 18px 45px rgb(22 29 56 / 0.12);
   }
+  .control-button {
+    display: inline-flex;
+    height: 36px;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding-inline: 14px;
+    font-size: 11px;
+    color: #4b5563;
+    transition:
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+  .control-button:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+  }
 }
 
 @media (max-width: 640px) {
