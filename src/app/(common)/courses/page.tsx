@@ -70,33 +70,39 @@ export default function CoursesPage() {
   }
 
   return (
-    <main className="min-h-screen bg-white">
-      <section className="blue-grid px-4 pb-8 pt-10 text-white sm:pb-10 sm:pt-14">
-        <div className="mx-auto max-w-6xl text-center">
-          <h1 className="text-2xl font-semibold sm:text-4xl">
-            Find Your Next Course
-          </h1>
-          <div className="mx-auto mt-6 flex max-w-xl flex-col gap-3 sm:flex-row sm:items-center">
-            <label className="relative min-w-0 flex-1">
-              <span className="sr-only">Search courses</span>
-              <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-gray-400" />
-              <input
-                value={search}
-                onChange={(event) => updateSearch(event.target.value)}
-                placeholder="Search"
-                className="h-11 w-full rounded-full border-0 bg-white pl-11 pr-4 text-sm text-gray-900 outline-none ring-2 ring-transparent placeholder:text-gray-400 focus:ring-[#ccff00]"
-              />
-            </label>
-            <label className="relative shrink-0">
-              <span className="sr-only">Search type</span>
-              <select className="h-11 w-full appearance-none rounded-full bg-[#ccff00] px-5 pr-10 text-left text-xs font-medium text-black outline-none sm:w-32">
-                <option>Courses</option>
-              </select>
-              <ChevronDown className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-black" />
-            </label>
+    <main className="min-h-screen x">
+      <div className="bg-[#0033e6]">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.14)_1px,transparent_1px)] bg-size-[95px_95px]"
+        />
+        <section className="blue-grid px-4 pb-8 pt-10 text-white sm:pb-10 sm:pt-14">
+          <div className="mx-auto max-w-6xl text-center">
+            <h1 className="text-2xl font-semibold sm:text-4xl">
+              Find Your Next Course
+            </h1>
+            <div className="mx-auto mt-6 flex max-w-xl flex-col gap-3 sm:flex-row sm:items-center">
+              <label className="relative min-w-0 flex-1">
+                <span className="sr-only">Search courses</span>
+                <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-gray-400" />
+                <input
+                  value={search}
+                  onChange={(event) => updateSearch(event.target.value)}
+                  placeholder="Search"
+                  className="h-11 w-full rounded-full border-0 bg-white pl-11 pr-4 text-sm text-gray-900 outline-none ring-2 ring-transparent placeholder:text-gray-400 focus:ring-[#ccff00]"
+                />
+              </label>
+              <label className="relative shrink-0">
+                <span className="sr-only">Search type</span>
+                <select className="h-11 w-full appearance-none rounded-full bg-[#ccff00] px-5 pr-10 text-left text-xs font-medium text-black outline-none sm:w-32">
+                  <option>Courses</option>
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-black" />
+              </label>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">

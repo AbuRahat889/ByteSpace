@@ -109,13 +109,7 @@
     width: min(100% - 48px, 1180px);
     margin-inline: auto;
   }
-  .blue-grid {
-    background-color: var(--blue);
-    background-image:
-      linear-gradient(rgb(255 255 255 / 0.12) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(255 255 255 / 0.12) 1px, transparent 1px);
-    background-size: 76px 76px;
-  }
+
   .eyebrow {
     color: var(--blue);
     font-size: 10px;

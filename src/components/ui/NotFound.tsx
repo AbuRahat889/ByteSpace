@@ -1,43 +1,40 @@
-import notFoundImage from "@/assets/error.jpg";
-import { ChevronRight, Smile } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 
-export default function NotFoundComponent() {
+export default function NotFound() {
   return (
-    <div className="">
-      <div className="flex items-center gap-14 flex-col lg:flex-row relative">
-        <div>
-          <Image src={notFoundImage} alt="Not Found" height={800} width={800} />
-        </div>
-        <Smile className="absolute top-0 right-132.5 size-36 text-[#cfcfcf]" />
-        <div className="max-w-lg">
-          <h1 className="text-5xl text-textColor font-bold leading-[120%]">
-            Oops,
-          </h1>
-          <h1 className="text-4xl font-extralight mb-4 text-[#111111]">
-            404 - Page Not Found
-          </h1>
+    <main className="relative mx-auto flex min-h-screen items-center justify-center overflow-hidden bg-[#0038e6] px-6 text-white">
+      {/* Grid background */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.09)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.09)_1px,transparent_1px)] bg-size-[88px_88px] bg-center"
+      />
 
-          <p className="text-base font-normal leading-[150%]">
-            Sorry for your inconvenience. But It seems like car data are not
-            available which you are looking for. Kindly search for our other
-            stock pre-owned cars. Thank You.
-          </p>
+      <section className="relative justify-center">
+        {/* Giant 404 that fades into the background */}
+        <h1
+          aria-label="404"
+          className="select-none bg-linear-to-b from-[#d6ff1f] from-30% to-[#d6ff1f]/0 to-85% bg-clip-text text-[clamp(9rem,32vw,24rem)] font-semibold leading-[0.85] tracking-tight text-transparent text-center flex justify-center"
+        >
+          404
+        </h1>
 
-          <div>
-            <Link
-              href={"/"}
-              className="mt-6 px-6 py-2.5 bgColor text-white text-base font-semibold rounded-md hover:bg-primaryDark transition flex items-center gap-4 hover:scale-x-105 w-60 "
-            >
-              <span>Go to Homepage</span>
-              <div className="h-5 w-5 rounded-full bg-white flex items-center justify-center">
-                <ChevronRight className="text-[#cf0816]" />
-              </div>
-            </Link>
-          </div>
+        {/* Overlaps the bottom of the numerals */}
+        <h2 className="-mt-[clamp(2.5rem,9vw,7rem)] text-center text-balance text-[clamp(2rem,5.5vw,4rem)] font-semibold leading-[1.1] tracking-tight">
+          The page you are looking for doesn&rsquo;t exist
+        </h2>
+
+        <p className="mt-6 text-xs text-white/80 sm:text-sm text-center">
+          Try to use a correct url or go back to homepage to start again
+        </p>
+        <div className="flex items-center justify-center w-full">
+          <Link
+            href="/"
+            className="mt-8  rounded-full bg-[#d6ff1f] px-6 py-2.5 text-xs font-medium text-[#0a1a6b] transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:text-sm"
+          >
+            Back to Home
+          </Link>
         </div>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }

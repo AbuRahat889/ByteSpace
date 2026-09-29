@@ -125,7 +125,7 @@ export const courses: CourseType[] = [
     id: "motion",
     title: "Motion Design with After Effects",
     image:
-      "https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=800&q=80",
     categories: ["Animation", "Film & Video"],
     level: "Intermediate",
     featured: true,
@@ -145,6 +145,7 @@ export const courses: CourseType[] = [
     image:
       "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80",
     categories: ["Photography"],
+    featured: true,
   },
   {
     ...base,
