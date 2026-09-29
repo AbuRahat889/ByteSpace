@@ -57,10 +57,10 @@ export function Navbar() {
 
         <div className="flex items-center gap-3 text-sm text-white/80 sm:gap-5">
           <div className="hidden items-center gap-5 sm:flex">
-            <Link prefetch={false} href="/signin" className="hover:text-white">
+            <Link prefetch={false} href="/sign-in" className="hover:text-white">
               Sign In
             </Link>
-            <Link prefetch={false} href="/join" className="hover:text-white">
+            <Link prefetch={false} href="/sign-up" className="hover:text-white">
               Join Us
             </Link>
           </div>
@@ -144,7 +144,7 @@ export function Navbar() {
             Cart
           </Link>
           <Link
-            href="/signin"
+            href="/sign-in"
             prefetch={false}
             onClick={() => setIsDrawerOpen(false)}
             className="rounded-lg px-2 py-3 text-white/80 hover:bg-white/10 hover:text-white"
@@ -152,7 +152,7 @@ export function Navbar() {
             Sign In
           </Link>
           <Link
-            href="/join"
+            href="/sign-up"
             prefetch={false}
             onClick={() => setIsDrawerOpen(false)}
             className="rounded-lg bg-[#ccff00] px-4 py-3 font-medium text-black"
