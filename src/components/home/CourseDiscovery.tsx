@@ -39,7 +39,7 @@ export default function CourseDiscovery() {
           </p>
         </header>
 
-        <div className="mx-auto mt-8 max-w-4xl">
+        <div className="mx-auto mt-8 max-w-5xl">
           <CategoryFilter
             categories={categories}
             active={active}
