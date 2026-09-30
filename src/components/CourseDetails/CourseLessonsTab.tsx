@@ -15,7 +15,7 @@ export default function CourseLessonsTab({ course }: { course: CourseDetail }) {
       <h3 className="mt-8 text-xl font-semibold text-gray-900">Lesson List</h3>
       <ul className="mt-4 flex flex-col gap-6">
         {course.modules.map((m) => (
-          <li key={m.number} className={`flex gap-4 items-center`}>
+          <li key={m.number} className="flex items-start gap-3 sm:gap-4">
             <span className="mt-0.5 grid h-16 w-16 shrink-0 place-items-center rounded-lg bg-[#ccff00]">
               <svg
                 xmlns="http://www.w3.org/2000/svg"

@@ -12,7 +12,7 @@ export function CourseTabs({ course }: CourseProps) {
 
   return (
     <div className="pt-10">
-      <div role="tablist" className="flex gap-2">
+      <div role="tablist" className="flex flex-wrap gap-2">
         {tabs.map((tab) => (
           <button
             key={tab}

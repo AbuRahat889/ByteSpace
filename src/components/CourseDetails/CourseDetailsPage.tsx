@@ -122,8 +122,8 @@ export default function CourseDetailsPage({
           </div>
         </header>
 
-        <div className="mx-auto py-8 lg:py-10 relative max-w-5xl">
-          <div className="relative aspect-video overflow-hidden rounded-2xl bg-gray-200 max-w-2xl">
+        <div className="mx-auto py-8 lg:py-10 relative max-w-5xl px-4 lg:px-0">
+          <div className="relative aspect-video overflow-hidden rounded-2xl bg-gray-200 max-w-2xl mb-5 lg:mb-0">
             <Image
               src={course.videoThumbnail || course.image}
               alt={`Preview of ${course.title}`}
@@ -144,7 +144,7 @@ export default function CourseDetailsPage({
               </button>
             )}
           </div>
-          <div className="absolute -right-1 top-10">
+          <div className=" lg:absolute -right-1 top-10">
             <CourseSidebar course={course} />
           </div>
         </div>

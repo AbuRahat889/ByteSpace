@@ -5,7 +5,7 @@ export type CourseProps = { course: CourseDetail };
 
 export default function CourseSidebar({ course }: CourseProps) {
   return (
-    <aside className="flex flex-col gap-4 max-w-80 p-8 bg-white rounded-2xl shadow-sm ">
+    <aside className="flex w-full max-w-none flex-col gap-4 rounded-2xl bg-white p-5 shadow-sm sm:max-w-80 sm:p-8">
       <div className="">
         <p className="text-sm md:text-base font-semibold text-black">
           {course.totalLessons} Lessons ({course.totalDuration})
