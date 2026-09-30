@@ -107,13 +107,22 @@ export default function CoursesPage() {
       <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap gap-2">
-            <button type="button" className="control-button text-sm">
+            <button
+              type="button"
+              className="px-6 py-2 border border-gray-200 rounded-full flex items-center gap-2 text-sm"
+            >
               <SlidersHorizontal className="size-3.5" /> Filter
             </button>
-            <button type="button" className="control-button text-sm">
+            <button
+              type="button"
+              className="px-6 py-2 border border-gray-200 rounded-full flex items-center gap-2 text-sm"
+            >
               <TrendingUp className="size-3.5" /> Level
             </button>
-            <button type="button" className="control-button text-sm">
+            <button
+              type="button"
+              className="px-6 py-2 border border-gray-200 rounded-full flex items-center gap-2 text-sm"
+            >
               <Tags className="size-3.5" /> Category
             </button>
           </div>
@@ -133,7 +142,7 @@ export default function CoursesPage() {
 
         <div className="mt-6">
           <CategoryFilter
-            categories={categories}
+            categories={categories.slice(0, 9)}
             active={activeCategory}
             onChange={updateCategory}
           />

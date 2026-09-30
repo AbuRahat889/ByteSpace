@@ -1,5 +1,7 @@
 "use client";
 
+import { cn } from "@/lib/utils";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 type Props = {
@@ -18,12 +20,16 @@ export default function CategoryFilter({
   const [expanded, setExpanded] = useState(false);
   const hasMore = categories.length > initialVisible;
   const visible = expanded ? categories : categories.slice(0, initialVisible);
+  const pathName = usePathname();
 
   return (
     <div
       role="group"
       aria-label="Filter courses by category"
-      className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-3"
+      className={cn(
+        "flex flex-wrap items-center gap-x-2.5 gap-y-3",
+        pathName === "/" ? "justify-center" : "justify-start",
+      )}
     >
       {visible.map((category) => {
         const isActive = category === active;
