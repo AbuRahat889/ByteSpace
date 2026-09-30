@@ -76,7 +76,7 @@ export default function GrowthSection() {
                 width={800}
                 height={800}
                 className="h-auto w-full object-contain"
-                priority
+                loading="lazy"
               />
             </div>
           </div>
@@ -93,6 +93,7 @@ export default function GrowthSection() {
                 width={600}
                 height={600}
                 className="h-auto w-full object-contain"
+                loading="lazy"
               />
             </div>
           </div>

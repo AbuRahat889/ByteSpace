@@ -1,5 +1,6 @@
 import LogoDark from "@/assets/footerLogo.png";
 import Image from "next/image";
+import Link from "next/link";
 export type FooterLinkGroup = {
   title: string;
   links: { label: string; href: string }[];
@@ -57,6 +58,7 @@ export default function Footer() {
                 alt="ByteSpace Logo"
                 width={150}
                 height={50}
+                loading="lazy"
               />
             </div>
             <p className="mt-4 max-w-sm text-sm text-gray-600">
@@ -107,12 +109,13 @@ export default function Footer() {
                 <ul className="flex flex-col gap-3">
                   {group.links.map((link) => (
                     <li key={link.label}>
-                      <a
+                      <Link
+                        prefetch={false}
                         href={link.href}
                         className="text-sm text-gray-600 hover:text-gray-900"
                       >
                         {link.label}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>

@@ -142,7 +142,7 @@ export function Navbar() {
         <div className="mt-8 flex flex-col gap-3 border-white/15 pt-6 text-sm">
           <Link
             prefetch={false}
-            href="/cart"
+            href="/"
             onClick={() => setIsDrawerOpen(false)}
             className="flex items-center gap-3 rounded-lg px-2 py-3 text-white/90 hover:bg-white/10 hover:text-white"
           >

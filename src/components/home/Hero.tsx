@@ -13,7 +13,11 @@ const card = "rounded-xl bg-white p-3 text-gray-900 shadow-lg sm:p-4";
 
 export function Hero() {
   return (
-    <div>
+    <div className="relative bg-[#0033e6]">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.14)_1px,transparent_1px)] bg-size-[95px_95px]"
+      />
       <section className="relative z-10 mx-auto max-w-6xl px-4 pb-0 pt-8 text-center text-white sm:px-6 sm:pt-10">
         <h1 className="mx-auto max-w-3xl text-3xl font-semibold leading-[1.12] tracking-tight sm:text-5xl md:text-6xl">
           Get Access to Hundreds Courses Available

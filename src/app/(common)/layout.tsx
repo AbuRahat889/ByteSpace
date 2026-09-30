@@ -1,5 +1,7 @@
-import Footer from "@/components/sheard/Footer";
 import { Navbar } from "@/components/sheard/Navbar";
+import dynamic from "next/dynamic";
+
+const Footer = dynamic(() => import("@/components/sheard/Footer"));
 
 export default function RootLayout({
   children,

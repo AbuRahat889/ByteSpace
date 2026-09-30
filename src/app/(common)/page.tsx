@@ -1,19 +1,18 @@
-import CourseDiscovery from "@/components/home/CourseDiscovery";
-import CreatorCTA from "@/components/home/CreatorCta";
-import GrowthSection from "@/components/home/GrowthSection";
+import dynamic from "next/dynamic";
 import { Hero } from "@/components/home/Hero";
-import LearningPaths from "@/components/home/LearningPaths";
-import PartnerLogos from "@/components/home/PartnerLogos";
-import Testimonials from "@/components/home/Testimonials";
+
+const PartnerLogos = dynamic(() => import("@/components/home/PartnerLogos"));
+const CourseDiscovery = dynamic(
+  () => import("@/components/home/CourseDiscovery"),
+);
+const LearningPaths = dynamic(() => import("@/components/home/LearningPaths"));
+const GrowthSection = dynamic(() => import("@/components/home/GrowthSection"));
+const CreatorCTA = dynamic(() => import("@/components/home/CreatorCta"));
+const Testimonials = dynamic(() => import("@/components/home/Testimonials"));
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#0033e6]">
-      {/* grid background */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.14)_1px,transparent_1px)] bg-size-[95px_95px]"
-      />
+    <main className="relative min-h-screen overflow-hidden">
       <Hero />
       <PartnerLogos />
       <CourseDiscovery />

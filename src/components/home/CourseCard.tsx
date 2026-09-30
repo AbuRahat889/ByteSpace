@@ -109,6 +109,7 @@ export default function CourseCard({
                 width={24}
                 height={24}
                 className="-ml-1.5 h-6 w-6 rounded-full border-2 border-white object-cover first:ml-0"
+                loading="lazy"
               />
             ))}
             <span className="-ml-1.5 grid h-6 min-w-6 place-items-center rounded-full border-2 border-white bg-[#ccff00] px-1 text-[9px] font-semibold text-black">
