@@ -5,12 +5,11 @@
 ByteSpace is a modern learning platform for discovering courses, exploring lessons, and connecting learners with creators. It is built with Next.js, React, TypeScript, and Tailwind CSS.
 
 ## Live Demo
+The project is deployed on Vercel.
 
-The project is not deployed yet.
+**Live URL:** <a href="https://byte-space-phi.vercel.app" target="_blank">View Live Website</a>
 
-**Live URL:** <a href="https://byte-space-phi.vercel.app" target="_blank">https://byte-space-phi.vercel.app</a>
-
-Replace the placeholder above with the production URL after deploying the project. The repository is available at <a href="https://github.com/AbuRahat889/ByteSpace" target="_blank">github.com/AbuRahat889/ByteSpace</a>.
+**Repository:** <a href="https://github.com/AbuRahat889/ByteSpace" target="_blank">View on GitHub</a>
 
 ## Features
 
