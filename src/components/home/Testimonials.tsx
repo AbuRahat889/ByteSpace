@@ -22,7 +22,7 @@ export default function Testimonials() {
         <div className=" absolute -left-48 top-[65%] h-125 w-125 rounded-full bg-[radial-gradient(circle,rgba(120,145,255,0.30)_100%,rgba(120,145,255,0.14)_42%,transparent_72%)] blur-3xl" />
       </div>
 
-      <div className="relative mx-auto max-w-5xl">
+      <div className="relative mx-auto max-w-6xl">
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
           <h2
             id="testimonials-heading"

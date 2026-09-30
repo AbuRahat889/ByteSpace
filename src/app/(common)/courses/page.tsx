@@ -107,18 +107,17 @@ export default function CoursesPage() {
       <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap gap-2">
-            <button type="button" className="control-button">
+            <button type="button" className="control-button text-sm">
               <SlidersHorizontal className="size-3.5" /> Filter
             </button>
-            <button type="button" className="control-button">
+            <button type="button" className="control-button text-sm">
               <TrendingUp className="size-3.5" /> Level
             </button>
-            <button type="button" className="control-button">
+            <button type="button" className="control-button text-sm">
               <Tags className="size-3.5" /> Category
             </button>
           </div>
-          <label className="relative self-start lg:self-auto">
-            <span className="sr-only">Sort courses</span>
+          <label className="relative self-start lg:self-auto text-sm">
             <select
               value={sortBy}
               onChange={(event) => setSortBy(event.target.value)}

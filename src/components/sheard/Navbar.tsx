@@ -10,7 +10,7 @@ import { usePathname } from "next/navigation";
 const links = [
   { label: "Home", href: "/" },
   { label: "Courses", href: "/courses" },
-  { label: "Creators", href: "/creators" },
+  { label: "Creators", href: "/creator-profile" },
 ];
 
 export function Navbar() {

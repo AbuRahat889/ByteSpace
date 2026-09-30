@@ -22,7 +22,7 @@ export default function CourseDiscovery() {
       aria-labelledby="courses-heading"
       className="bg-white px-4 py-14 sm:px-6 sm:py-10"
     >
-      <div className="mx-auto max-w-5xl">
+      <div className="mx-auto max-w-6xl">
         <header className="mx-auto max-w-2xl text-center">
           <h2
             id="courses-heading"

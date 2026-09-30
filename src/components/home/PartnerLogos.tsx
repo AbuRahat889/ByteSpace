@@ -26,7 +26,7 @@ export default function PartnerLogos() {
         Companies that trust ByteSpace
       </h2>
 
-      <ul className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-14 gap-y-8 text-[#7b7f87]">
+      <ul className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-14 gap-y-8 text-[#7b7f87]">
         {partners.map(({ name, Icon, href }, i) => (
           <li key={i}>
             <a

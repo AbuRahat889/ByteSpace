@@ -20,8 +20,8 @@ export default function CourseDetailsPage({
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.14)_1px,transparent_1px)] bg-size-[95px_95px]"
         />
-        <header className="relative overflow-hidden  px-4 py-10 sm:px-6 sm:py-14">
-          <div className="relative mx-auto flex max-w-5xl flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <header className="relative overflow-hidden  px-4 py-10 sm:px-6 sm:py-8">
+          <div className="relative mx-auto flex max-w-6xl flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div className="max-w-2xl">
               <h1 className="text-xl font-bold leading-snug text-white sm:text-2xl md:text-[36px]">
                 {course.title}
@@ -122,7 +122,7 @@ export default function CourseDetailsPage({
           </div>
         </header>
 
-        <div className="mx-auto py-8 lg:py-10 relative max-w-5xl px-4 lg:px-0">
+        <div className="mx-auto py-8 lg:py-10 relative max-w-6xl px-4 lg:px-0">
           <div className="relative aspect-video overflow-hidden rounded-2xl bg-gray-200 max-w-2xl mb-5 lg:mb-0">
             <Image
               src={course.videoThumbnail || course.image}
@@ -150,7 +150,7 @@ export default function CourseDetailsPage({
         </div>
       </div>
 
-      <div className="mx-auto max-w-5xl px-4 pb-16 sm:px-6 lg:grid lg:grid-cols-[1fr_320px] lg:gap-10">
+      <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-0 lg:grid lg:grid-cols-[1fr_320px] lg:gap-10">
         <CourseTabs course={course} />
       </div>
     </main>
