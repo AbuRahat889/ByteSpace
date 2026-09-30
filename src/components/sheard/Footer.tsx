@@ -46,7 +46,7 @@ export const legalLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-white px-6 pt-16">
+    <footer className="bg-white px-6 pt-16 border-t border-gray-200 ">
       <div className="mx-auto max-w-6xl">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-8">
           {/* Brand + newsletter */}

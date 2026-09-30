@@ -24,6 +24,12 @@ export type LessonItem = {
   locked?: boolean;
 };
 
+export type CourseModule = {
+  number: number;
+  title: string;
+  body: string;
+};
+
 export type Review = {
   id: string;
   name: string;
@@ -31,6 +37,7 @@ export type Review = {
   rating: number;
   date: string;
   comment: string;
+  role: string;
 };
 
 export type CourseDetail = CourseType & {
@@ -51,6 +58,9 @@ export type CourseDetail = CourseType & {
   description: string[];
   lessons: LessonItem[];
   reviews: Review[];
+  modules: CourseModule[];
+  progress: { value: number };
+  ratingBreakdown: Record<1 | 2 | 3 | 4 | 5, number>;
 };
 
 export const FEATURED = "Featured";
@@ -189,10 +199,15 @@ const detailBase = {
     "Guided projects and useful examples",
     "A final project to add to your portfolio",
   ],
-  snapshots: [],
+  snapshots: [
+    "https://images.unsplash.com/photo-1555066931-4365d14bab8c",
+    "https://images.unsplash.com/photo-1516321318423-f06f85e504b3",
+    "https://images.unsplash.com/photo-1498050108023-c5249f4df085",
+  ],
   description: [
     "This course combines clear explanations with practical exercises so you can build useful skills at your own pace.",
     "Follow the lessons from the fundamentals through a guided project, with examples that make each idea easier to apply.",
+    "As you progress through the course, you'll ascend to higher levels of expertise, delving into the nuances of design principles that drive impactful creations. Uncover the secrets behind effective visual communication, exploring color theory, typography, and layout strategies that elevate your digital assets to new heights. Engage in hands-on exercises that reinforce your understanding, allowing you to apply these principles in practical scenarios.",
   ],
   lessons: Array.from({ length: 7 }, (_, index) => ({
     id: `lesson-${index + 1}`,
@@ -209,6 +224,25 @@ const detailBase = {
     duration: `${12 + index * 3} mins`,
     locked: index > 2,
   })),
+  modules: [
+    {
+      number: 1,
+      title: "Foundations and course overview",
+      body: "Understand the core ideas, tools, and workflow used throughout the course.",
+    },
+    {
+      number: 2,
+      title: "Building practical skills",
+      body: "Apply the fundamentals through guided exercises and useful project examples.",
+    },
+    {
+      number: 3,
+      title: "Project development",
+      body: "Bring the techniques together in a focused project you can continue developing.",
+    },
+  ],
+  progress: { value: 35 },
+  ratingBreakdown: { 5: 38, 4: 14, 3: 5, 2: 1, 1: 1 },
   reviews: [
     {
       id: "review-1",
@@ -216,6 +250,7 @@ const detailBase = {
       avatar: "https://randomuser.me/api/portraits/women/65.jpg",
       rating: 5,
       date: "2 weeks ago",
+      role: "Verified learner",
       comment:
         "Incredibly clear and well-paced. I could apply the lessons immediately.",
     },
@@ -225,6 +260,7 @@ const detailBase = {
       avatar: "https://randomuser.me/api/portraits/men/46.jpg",
       rating: 4,
       date: "1 month ago",
+      role: "Verified learner",
       comment:
         "A great mix of theory and hands-on practice with useful examples.",
     },

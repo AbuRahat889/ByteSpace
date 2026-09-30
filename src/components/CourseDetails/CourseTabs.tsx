@@ -11,8 +11,8 @@ export function CourseTabs({ course }: CourseProps) {
   const tabs = ["about", "lessons", "reviews"] as const;
 
   return (
-    <div>
-      <div role="tablist" className="flex gap-2 border-b border-gray-200">
+    <div className="pt-10">
+      <div role="tablist" className="flex gap-2">
         {tabs.map((tab) => (
           <button
             key={tab}
@@ -20,12 +20,9 @@ export function CourseTabs({ course }: CourseProps) {
             role="tab"
             aria-selected={active === tab}
             onClick={() => setActive(tab)}
-            className={`relative px-4 py-2.5 text-xs font-medium capitalize sm:text-sm ${active === tab ? "text-gray-900" : "text-gray-400 hover:text-gray-600"}`}
+            className={`relative px-4 py-3 text-sm font-medium capitalize sm:text-sm rounded-full ${active === tab ? "text-gray-900 bg-[#ccff00]" : "text-gray-400 bg-gray-100"}`}
           >
             {tab}
-            <span
-              className={`absolute inset-x-2 -bottom-px h-0.5 ${active === tab ? "bg-[#ccff00]" : "bg-transparent"}`}
-            />
           </button>
         ))}
       </div>

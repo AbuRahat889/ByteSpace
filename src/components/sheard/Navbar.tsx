@@ -27,7 +27,7 @@ export function Navbar() {
   }, []);
 
   return (
-    <div className="bg-[#0033e6]">
+    <div className="bg-[#0033e6] relative">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.14)_1px,transparent_1px)] bg-size-[95px_95px]"
