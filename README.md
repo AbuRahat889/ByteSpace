@@ -8,7 +8,7 @@ ByteSpace is a modern learning platform for discovering courses, exploring lesso
 
 The project is not deployed yet.
 
-**Live URL:** `https://your-deployment-url.vercel.app`
+**Live URL:** `https://byte-space-phi.vercel.app`
 
 Replace the placeholder above with the production URL after deploying the project. The repository is available at [github.com/AbuRahat889/ByteSpace](https://github.com/AbuRahat889/ByteSpace).
 
