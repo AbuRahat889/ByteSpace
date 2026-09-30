@@ -42,7 +42,7 @@ export default function CourseCard({
     creator,
     image,
     level,
-    lessons,
+    lessonCount,
     duration,
     comments,
     rating,
@@ -52,7 +52,10 @@ export default function CourseCard({
 
   return (
     <article
-      className={`rounded-2xl border border-gray-200 bg-white p-2.5 ${className}`}
+      onClick={() => {
+        window.location.href = `/courses/${course.id}`;
+      }}
+      className={`rounded-2xl border border-gray-200 bg-white p-2.5 cursor-pointer group ${className}`}
     >
       <div className="relative h-40 overflow-hidden rounded-xl bg-gray-100">
         <Image
@@ -60,10 +63,11 @@ export default function CourseCard({
           alt=""
           fill
           sizes="(min-width: 1024px) 320px, (min-width: 640px) 45vw, 100vw"
-          className="object-cover"
+          className="object-cover transition-transform duration-300 ease-in-out group-hover:scale-105"
         />
+
         <div className="absolute inset-x-2 bottom-2 flex flex-wrap gap-1">
-          <MetaPill>{lessons} Lessons</MetaPill>
+          <MetaPill>{lessonCount} Lessons</MetaPill>
           <MetaPill>{duration}</MetaPill>
           <MetaPill>{comments} Comments</MetaPill>
         </div>
@@ -72,7 +76,7 @@ export default function CourseCard({
       <div className="px-1.5 pb-2 pt-3">
         <div className="flex items-start justify-between gap-3">
           <h3
-            className="min-w-0 truncate text-sm font-semibold text-gray-900"
+            className="min-w-0 truncate text-sm font-semibold text-gray-900 group-hover:text-[#ccff00] transition-colors ease-in-out delay-200"
             title={title}
           >
             {title}
